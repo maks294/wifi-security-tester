@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090f1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Wi-Fi Tester">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Wi-Fi Security Tester</title>
+<style>
+:root{color-scheme:dark;--bg:#080e1d;--panel:#111b30;--panel2:#17243d;--line:#263754;--txt:#f2f6ff;--muted:#a6b4cc;--blue:#6ca8ff;--cyan:#54e0d1;--good:#50d6a0;--warn:#ffc66d;--bad:#ff7788}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1d3765 0,transparent 42%),var(--bg);color:var(--txt);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(88px + env(safe-area-inset-bottom))}
+header{max-width:680px;margin:0 auto;padding:24px 2px 18px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:1.6px;font-weight:800}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#377ee8,#32cbbf);display:grid;place-items:center;font-size:25px;box-shadow:0 8px 28px #2377d955}h1{font-size:23px;margin:0}header p{color:var(--muted);margin:8px 0 0;font-size:14px;line-height:1.5}
+main{max-width:680px;margin:auto}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 16px}.tab{border:1px solid var(--line);background:#101a2d;color:var(--muted);padding:11px 6px;border-radius:13px;font-weight:700;font-size:13px}.tab.active{background:#1b3b68;border-color:#4d8de5;color:white}
+.card{background:linear-gradient(160deg,#14213a,#0f192b);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 10px 30px #0002}.card h2{font-size:18px;margin:0 0 8px}.sub{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 14px}
+label{display:block;font-size:13px;color:#c5d2e8;margin:13px 0 7px}input,select{width:100%;padding:14px;border:1px solid #344968;border-radius:13px;background:#091426;color:white;font-size:16px;outline:none}input:focus,select:focus{border-color:var(--blue)}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1;min-width:0}
+button{border:0;border-radius:13px;padding:13px 15px;background:linear-gradient(135deg,#3988f0,#2871d2);color:white;font-size:15px;font-weight:750;cursor:pointer}.secondary{background:#20324e;border:1px solid #344968}.ghost{background:transparent;border:1px solid #3a5275}.wide{width:100%;margin-top:12px}.result{padding:14px;border-radius:14px;background:#0a1527;border:1px solid var(--line);margin-top:14px}.scoreline{display:flex;justify-content:space-between;align-items:center;gap:10px}.score{font-size:26px;font-weight:850}.meter{height:9px;background:#26344c;border-radius:9px;overflow:hidden;margin:12px 0}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--bad),var(--warn),var(--good));border-radius:9px;transition:width .25s}.muted{color:var(--muted);font-size:13px;line-height:1.5}.pill{display:inline-block;padding:5px 9px;border-radius:99px;background:#1a3650;color:#9bd8ff;font-size:12px;font-weight:800}.hidden{display:none!important}.check{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #26344c}.check input{width:19px;height:19px;flex:none;margin:1px 0;accent-color:#58d4b0}.check b{display:block;font-size:14px}.check small{display:block;color:var(--muted);margin-top:4px;line-height:1.4}.network{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.network strong{font-size:14px}.notice{border:1px solid #715b35;background:#2c2518;color:#ffe0a6;padding:13px;border-radius:14px;font-size:12px;line-height:1.5;margin-top:12px}.footer{text-align:center;color:#71819d;font-size:11px;padding:20px 0 6px}
+nav.bottom{position:fixed;bottom:0;left:0;right:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#0b1425ed;backdrop-filter:blur(16px);border-top:1px solid #263754;display:flex;justify-content:center;z-index:5}nav.bottom span{max-width:680px;width:100%;text-align:center;color:#91a5c5;font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">⌁</div><div><div class="eyebrow">PERSONAL NETWORK CHECK</div><h1>Wi-Fi Security Tester</h1></div></div><p>Проверка безопасности домашней сети. Все введённые данные обрабатываются локально на этом устройстве.</p></header>
+<main>
+<div class="tabs">
+<button class="tab active" data-tab="password">🔐 Пароль</button>
+<button class="tab" data-tab="audit">🛡️ Аудит</button>
+<button class="tab" data-tab="generator">✨ Генератор</button>
+</div>
+<section id="password" class="panel">
+<div class="card">
+<h2>Проверка пароля Wi-Fi</h2><p class="sub">Введи пароль только от своей сети. Проверка не отправляет его в интернет и не пытается подключаться к роутеру.</p>
+<label for="pw">Пароль сети</label><div class="row"><input id="pw" type="password" autocomplete="off" placeholder="Введи свой пароль"><button class="secondary" id="toggle">Показать</button></div>
+<button class="wide" id="checkPw">Проверить надёжность</button>
+<div id="pwResult" class="result hidden" aria-live="polite"><div class="scoreline"><div><div class="muted">Оценка надёжности</div><div class="score" id="grade">—</div></div><span class="pill" id="points">0 / 6</span></div><div class="meter"><span id="meter"></span></div><div class="muted" id="advice"></div></div>
+<div class="notice">Оценка эвристическая: она проверяет длину и разнообразие символов, но не проверяет пароль по базам утечек и не гарантирует, что он уникален.</div>
+</div>
+<div class="card"><h2>Быстрые рекомендации</h2><p class="sub">Для домашнего роутера используйте длинную уникальную фразу-пароль, WPA3-Personal или WPA2-AES и отключите WPS, если он не нужен.</p></div>
+</section>
+<section id="audit" class="panel hidden">
+<div class="card"><h2>Аудит настроек роутера</h2><p class="sub">Отметь настройки, которые уже проверил в панели управления своего роутера. Приложение не сканирует соседние сети и не читает настройки роутера автоматически.</p>
+<div id="auditList">
+<label class="check"><input type="checkbox" data-weight="2"><span><b>Используется WPA3-Personal или WPA2-AES</b><small>Избегай WEP, WPA и режима TKIP.</small></span></label>
+<label class="check"><input type="checkbox" data-weight="2"><span><b>Пароль Wi-Fi длинный и уникальный</b><small>Лучше 16+ символов или длинная случайная фраза.</small></span></label>
+<label class="check"><input type="checkbox" data-weight="1"><span><b>WPS отключён</b><small>Отключи WPS, если не используешь его.</small></span></label>
+<label class="check"><input type="checkbox" data-weight="1"><span><b>Обновлена прошивка роутера</b><small>Установлены последние обновления производителя.</small></span></label>
+<label class="check"><input type="checkbox" data-weight="1"><span><b>Изменён пароль администратора роутера</b><small>Он отличается от стандартного пароля с наклейки/инструкции.</small></span></label>
+<label class="check"><input type="checkbox" data-weight="1"><span><b>Включена гостевая сеть для гостей</b><small>Гости не получают доступ к основным домашним устройствам.</small></span></label>
+</div>
+<div class="result"><div class="scoreline"><b>Результат аудита</b><span class="pill" id="auditScore">0 / 8</span></div><div class="meter"><span id="auditMeter"></span></div><div class="muted" id="auditText">Отметь проверенные настройки.</div></div>
+<button class="wide secondary" id="saveAudit">Сохранить результат на этом устройстве</button><div class="muted" id="savedMsg" aria-live="polite"></div>
+</div>
+<div class="card"><h2>Как открыть настройки роутера?</h2><p class="sub">Обычно адрес и инструкция указаны на наклейке роутера или в приложении провайдера. Используй только официальный способ входа и меняй настройки только своей сети.</p></div>
+</section>
+<section id="generator" class="panel hidden">
+<div class="card"><h2>Генератор паролей</h2><p class="sub">Создай случайный пароль для собственной сети. Генерация выполняется на устройстве с использованием криптографического генератора браузера.</p>
+<label for="length">Длина: <b id="lengthValue">20</b> символов</label><input id="length" type="range" min="12" max="40" value="20">
+<label class="check"><input type="checkbox" id="upper" checked><span><b>Заглавные буквы</b><small>A–Z</small></span></label>
+<label class="check"><input type="checkbox" id="lower" checked><span><b>Строчные буквы</b><small>a–z</small></span></label>
+<label class="check"><input type="checkbox" id="digits" checked><span><b>Цифры</b><small>0–9</small></span></label>
+<label class="check"><input type="checkbox" id="symbols" checked><span><b>Спецсимволы</b><small>! @ # % * - _</small></span></label>
+<button class="wide" id="generate">Сгенерировать пароль</button>
+<div class="result hidden" id="generatedBox"><div class="muted">Новый пароль</div><div id="generated" style="font-size:18px;word-break:break-all;font-weight:800;margin:8px 0"></div><button class="wide secondary" id="copy">Копировать пароль</button></div>
+</div>
+</section>
+<div class="footer">Wi-Fi Security Tester · Работает локально · Не является инструментом взлома</div>
+</main>
+<nav class="bottom"><span>Для личного использования · Ваши пароли не отправляются на сервер</span></nav>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));}));
+$('toggle').onclick=()=>{$('pw').type=$('pw').type==='password'?'text':'password';$('toggle').textContent=$('pw').type==='password'?'Показать':'Скрыть'};
+function assess(p){let n=0, tips=[];if(p.length>=12)n++;else tips.push('Увеличь длину минимум до 12 символов.');if(p.length>=16)n++;else tips.push('Лучше использовать 16 или более символов.');if(/[a-z]/.test(p)&&/[A-Z]/.test(p))n++;else tips.push('Добавь строчные и заглавные буквы.');if(/\d/.test(p))n++;else tips.push('Добавь цифры.');if(/[^A-Za-zА-Яа-яЁё0-9]/.test(p))n++;else tips.push('Добавь специальные символы.');if(p.length>=20)n++;if(/(.)\1{3,}/.test(p))tips.push('Избегай длинных повторов одного символа.');if(/1234|qwerty|password|admin|1111/i.test(p))tips.push('Похоже на распространённый шаблон — замени его.');return {n,tips};}
+$('checkPw').onclick=()=>{let p=$('pw').value;if(!p){$('pw').focus();return}let r=assess(p);$('pwResult').classList.remove('hidden');$('points').textContent=r.n+' / 6';$('meter').style.width=(r.n/6*100)+'%';$('grade').textContent=r.n>=5?'Сильный':r.n>=3?'Средний':'Слабый';$('advice').textContent=r.tips.length?r.tips.join(' '):'Хорошая длина и разнообразие. Убедись, что пароль уникален и нигде больше не используется.';};
+function audit(){let total=0,done=0;document.querySelectorAll('#auditList input').forEach(c=>{let w=+c.dataset.weight;total+=w;if(c.checked)done+=w});$('auditScore').textContent=done+' / '+total;$('auditMeter').style.width=(done/total*100)+'%';$('auditText').textContent=done===total?'Все пункты отмечены. Периодически повторяй проверку.':done>=6?'Хороший результат. Проверь оставшиеся пункты.':'Есть настройки, которые стоит проверить в панели роутера.';}
+document.querySelectorAll('#auditList input').forEach(c=>c.addEventListener('change',audit));
+$('saveAudit').onclick=()=>{try{let state=[...document.querySelectorAll('#auditList input')].map(c=>c.checked);localStorage.setItem('wifiAudit',JSON.stringify(state));$('savedMsg').textContent='Результат сохранён на этом устройстве.'}catch(e){$('savedMsg').textContent='Не удалось сохранить в этом режиме браузера.'}};
+try{let state=JSON.parse(localStorage.getItem('wifiAudit')||'null');if(Array.isArray(state))document.querySelectorAll('#auditList input').forEach((c,i)=>c.checked=!!state[i]);}catch(e){}audit();
+$('length').oninput=()=>{$('lengthValue').textContent=$('length').value};
+function randomIndex(max){let a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%max}
+$('generate').onclick=()=>{let sets=[];if($('upper').checked)sets.push('ABCDEFGHJKLMNPQRSTUVWXYZ');if($('lower').checked)sets.push('abcdefghijkmnopqrstuvwxyz');if($('digits').checked)sets.push('23456789');if($('symbols').checked)sets.push('!@#%*-_');if(!sets.length){alert('Выбери хотя бы один набор символов.');return}let all=sets.join(''),len=+$('length').value,chars=sets.map(s=>s[randomIndex(s.length)]);while(chars.length<len)chars.push(all[randomIndex(all.length)]);for(let i=chars.length-1;i>0;i--){let j=randomIndex(i+1);[chars[i],chars[j]]=[chars[j],chars[i]]} $('generated').textContent=chars.join('');$('generatedBox').classList.remove('hidden');};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('generated').textContent);$('copy').textContent='Скопировано ✓';setTimeout(()=>$('copy').textContent='Копировать пароль',1600)}catch(e){$('copy').textContent='Выдели и скопируй пароль вручную'}};
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
